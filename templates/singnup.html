@@ -1,0 +1,29 @@
+@app.route('/signup',methods=['POST']) #create a route for your wedsite 
+
+def signup():
+
+    username=request.form['username']
+
+    password=request.form['password']
+
+
+    conn=sqlite3.connect("database.db")
+
+    cursor=conn.cursor() #create a cusor to run sql command on the db
+
+
+    cursor.execute(
+
+    "INSERT INTO users VALUES(NULL,?,?)",
+
+    (username,password)
+
+    )
+
+
+    conn.commit()
+
+    conn.close()
+
+
+    return "Account created"

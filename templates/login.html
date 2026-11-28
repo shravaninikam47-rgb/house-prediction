@@ -1,0 +1,34 @@
+@app.route('/login',methods=['POST']) #create a route for your website ,post =only accepts data sent from a form ,not just opening the pages
+
+def login():
+
+
+    username=request.form['username']
+
+    password=request.form['password']
+
+
+    conn=sqlite3.connect("database.db")
+
+    cursor=conn.cursor()
+
+
+    cursor.execute(
+
+    "SELECT * FROM users WHERE username=? AND password=?",
+
+    (username,password)
+
+    ) #this is sql to check if user exists 
+
+
+    user=cursor.fetchone() #gets the result from the sql query
+
+
+    if user:
+
+        return "Login successful"
+
+    else:
+
+        return "Wrong details"
